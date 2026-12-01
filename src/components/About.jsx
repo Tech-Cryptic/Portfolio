@@ -25,9 +25,9 @@ export default function About() {
           <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-slate-900 leading-tight tracking-tight mb-4">
             How I work
           </h2>
-          <p className="font-body text-base sm:text-lg text-slate-600 leading-relaxed">
-            I build web interfaces with React and Tailwind CSS, and work on backend applications with Python and Go.
-          </p>
+            <p className="font-body text-base sm:text-lg text-slate-600 leading-relaxed">
+              I build web interfaces with React and TypeScript, and backend applications with Python and Node.js, focusing on clear UX and reliable delivery.
+            </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -53,27 +53,31 @@ export default function About() {
 
             <div className="space-y-3 pt-6 border-t border-slate-100 text-xs font-body text-slate-700 mb-8">
               <div className="flex items-center gap-2">
-                <span className="text-slate-400">Phone</span>
-                <a href={`tel:${personal.phone}`} className="font-semibold text-slate-900 hover:text-slate-500 no-underline">
-                  {personal.phone}
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
                 <span className="text-slate-400">Location</span>
                 <span>{personal.location}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-slate-400">Email</span>
-                <span>{personal.email}</span>
+                <a href={`mailto:${personal.email}`} className="text-slate-700 hover:text-slate-900 no-underline">{personal.email}</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-slate-400">GitHub</span>
+                <a href={personal.socials.github} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 no-underline">Tech-Cryptic</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-slate-400">LinkedIn</span>
+                <a href={personal.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-slate-900 no-underline">Gabriel Awoyemi</a>
               </div>
             </div>
 
             <div className="flex gap-3 flex-col sm:flex-row">
               <a
-                href={`tel:${personal.phone}`}
+                href={personal.resume}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 font-heading text-xs font-medium bg-slate-900 hover:bg-slate-700 text-white py-3 px-4 rounded-md text-center no-underline transition-colors"
               >
-                Call Gabriel
+                View Resume
               </a>
               <a
                 href={`mailto:${personal.email}`}

@@ -25,9 +25,9 @@ export default function Services() {
           <h2 className="font-heading text-3xl lg:text-4xl font-semibold text-slate-900 leading-tight tracking-tight mb-4">
             Areas of focus
           </h2>
-          <p className="font-body text-base text-slate-600 leading-relaxed">
-            The tools and technologies I use across frontend and backend work.
-          </p>
+            <p className="font-body text-base text-slate-600 leading-relaxed">
+              Core areas I focus on when building and shipping web products.
+            </p>
         </div>
 
         {/* Grid */}

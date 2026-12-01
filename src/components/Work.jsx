@@ -39,7 +39,7 @@ export default function Work({ onSelectProject }) {
               Selected work
             </h2>
             <p className="font-body text-base text-slate-600 max-w-lg leading-relaxed">
-              Real projects with direct links to the deployed applications.
+              Real projects with deployed demos, source code, and implementation details.
             </p>
           </div>
 

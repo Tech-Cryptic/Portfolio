@@ -20,8 +20,8 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-x-8 gap-y-3 mb-10 text-sm text-slate-600">
-            <p><span className="font-semibold text-slate-900">Frontend</span> · React · Tailwind CSS</p>
-            <p><span className="font-semibold text-slate-900">Backend</span> · Python · Go</p>
+            <p><span className="font-semibold text-slate-900">Frontend</span> · React · TypeScript · Tailwind</p>
+            <p><span className="font-semibold text-slate-900">Backend</span> · Python · Node.js</p>
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -36,6 +36,15 @@ export default function Hero() {
                 <polyline points="12 5 19 12 12 19" />
               </svg>
             </button>
+
+            <a
+              href={personal.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-heading font-medium text-sm text-slate-700 border border-slate-300 hover:border-slate-500 px-6 py-3 rounded-md transition-colors flex items-center no-underline"
+            >
+              View Resume
+            </a>
 
             <a
               href={`mailto:${personal.email}`}

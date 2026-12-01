@@ -60,18 +60,27 @@ export default function Navbar() {
           {/* Desktop Phone / CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href={`tel:${personal.phone}`}
+              href={personal.resume}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-body text-xs font-medium text-slate-600 hover:text-slate-950 no-underline transition-colors"
             >
-              <span>{personal.phone}</span>
+              Resume
             </a>
-
+            <a
+              href={personal.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-body text-xs font-medium text-slate-600 hover:text-slate-950 no-underline transition-colors"
+            >
+              GitHub
+            </a>
             <button
               id="nav-hire-btn"
               onClick={() => go('#contact')}
               className="font-heading text-sm font-medium text-slate-900 underline underline-offset-4 hover:text-slate-600 transition-colors cursor-pointer bg-transparent border-0"
             >
-              Contact Gabriel
+              Contact
             </button>
           </div>
 
@@ -99,7 +108,7 @@ export default function Navbar() {
           
           <div className="text-center mb-4">
             <h3 className="font-heading text-2xl font-semibold text-slate-900">{personal.fullName}</h3>
-            <p className="font-body text-xs text-slate-500">{personal.phone}</p>
+            <p className="font-body text-xs text-slate-500">{personal.email}</p>
           </div>
 
           {NAV_LINKS.map(l => (
@@ -111,6 +120,8 @@ export default function Navbar() {
               {l.label}
             </button>
           ))}
+          <a href={personal.resume} target="_blank" rel="noopener noreferrer" className="font-heading text-lg font-medium text-slate-700 no-underline pt-2">Resume</a>
+          <a href={personal.socials.github} target="_blank" rel="noopener noreferrer" className="font-heading text-lg font-medium text-slate-700 no-underline">GitHub</a>
         </div>
       )}
     </>

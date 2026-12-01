@@ -20,16 +20,16 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-4 flex-wrap">
-            <a
-              href={`tel:${personal.phone}`}
-              className="font-body text-xs text-slate-300 hover:text-white no-underline transition-colors"
-            >
-              {personal.phone}
+            <a href={personal.socials.github} target="_blank" rel="noopener noreferrer" className="font-body text-xs text-slate-300 hover:text-white no-underline transition-colors">
+              GitHub
             </a>
-            <a
-              href={`mailto:${personal.email}`}
-              className="font-body text-xs text-slate-300 hover:text-white no-underline transition-colors"
-            >
+            <a href={personal.socials.linkedin} target="_blank" rel="noopener noreferrer" className="font-body text-xs text-slate-300 hover:text-white no-underline transition-colors">
+              LinkedIn
+            </a>
+            <a href={personal.resume} target="_blank" rel="noopener noreferrer" className="font-body text-xs text-slate-300 hover:text-white no-underline transition-colors">
+              Resume
+            </a>
+            <a href={`mailto:${personal.email}`} className="font-body text-xs text-slate-300 hover:text-white no-underline transition-colors">
               {personal.email}
             </a>
           </div>
@@ -37,7 +37,7 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-body text-slate-400">
           <p>© {year} {personal.fullName}. All rights reserved.</p>
-          <p>Built with React, Tailwind CSS, Python, and Go.</p>
+          <p>Built with React, Vite, and Tailwind CSS.</p>
         </div>
       </div>
     </footer>

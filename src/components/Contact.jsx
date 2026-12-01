@@ -3,8 +3,6 @@ import { personal } from '../data/portfolioData';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
   const ref = useRef(null);
 
   useEffect(() => {
@@ -20,8 +18,11 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSending(true);
-    setTimeout(() => { setSending(false); setSent(true); }, 1400);
+    const subject = encodeURIComponent(form.subject || 'Portfolio Inquiry');
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+    );
+    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
   };
 
   const inputCls = `w-full font-body text-sm text-slate-900 bg-white border border-slate-200
@@ -49,9 +50,10 @@ export default function Contact() {
 
             {/* Contact items */}
             <div className="reveal reveal-delay-1 flex flex-col gap-3 mb-10">
-              <ContactItem label="Phone" value={personal.phone} href={`tel:${personal.phone}`} />
               <ContactItem label="Email" value={personal.email} href={`mailto:${personal.email}`} />
-              <ContactItem label="LinkedIn" value="View profile" href={personal.socials.linkedin} />
+              <ContactItem label="GitHub" value="Tech-Cryptic" href={personal.socials.github} external />
+              <ContactItem label="LinkedIn" value="Gabriel Awoyemi" href={personal.socials.linkedin} external />
+              <ContactItem label="Resume" value="View CV (PDF)" href={personal.resume} external />
             </div>
 
             {/* Availability */}
@@ -67,24 +69,13 @@ export default function Contact() {
           {/* Right form */}
           <div className="reveal reveal-delay-2">
             <div className="bg-slate-50 rounded-3xl p-8 border border-slate-200 shadow-sm">
-              {sent ? (
-                <div className="text-center py-10">
-                  <h3 className="font-heading font-semibold text-xl text-slate-900 mb-2">Message sent</h3>
-                  <p className="font-body text-sm text-slate-600 mb-6">
-                    Thanks for reaching out, Gabriel will review your message and respond shortly.
-                  </p>
-                  <button
-                    onClick={() => setSent(false)}
-                    className="font-heading text-sm font-medium bg-slate-900 text-white px-6 py-3 rounded-md hover:bg-slate-700 transition-colors border-0 cursor-pointer"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form id="contact-form" onSubmit={handleSubmit}>
-                  <h3 className="font-heading font-semibold text-xl text-slate-900 mb-6">
+              <form id="contact-form" onSubmit={handleSubmit}>
+                  <h3 className="font-heading font-semibold text-xl text-slate-900 mb-2">
                     Send Gabriel a message
                   </h3>
+                  <p className="font-body text-xs text-slate-500 mb-6">
+                    This opens your email client with the message prefilled.
+                  </p>
 
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div>
@@ -116,15 +107,11 @@ export default function Contact() {
                   <button
                     id="contact-submit-btn"
                     type="submit"
-                    disabled={sending}
-                    className={`w-full font-heading text-sm font-medium bg-slate-900 hover:bg-slate-700 text-white
-                               py-4 rounded-md transition-colors duration-200
-                               border-0 cursor-pointer ${sending ? 'opacity-60' : ''}`}
+                    className="w-full font-heading text-sm font-medium bg-slate-900 hover:bg-slate-700 text-white py-4 rounded-md transition-colors duration-200 border-0 cursor-pointer"
                   >
-                    {sending ? 'Sending…' : 'Send Message to Gabriel →'}
+                    Open Email Draft →
                   </button>
                 </form>
-              )}
             </div>
           </div>
         </div>
@@ -133,10 +120,12 @@ export default function Contact() {
   );
 }
 
-function ContactItem({ label, value, href }) {
+function ContactItem({ label, value, href, external }) {
   return (
     <a
       href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       className="flex items-center gap-4 py-4 border-b border-slate-200 no-underline group"
     >
       <div>
